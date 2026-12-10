@@ -373,8 +373,8 @@
   },
   "${modId}:PropBag": {
     "NAME": "Sac d'objets portable",
-    "DESCRIPTION": "Obtenez aléatoirement Orichalque, Batôn d'amplification ou l'Art de la guerre. NL Perdez cette relique à la fin du combat. NL Épuisement.",
-    "UPGRADE_DESCRIPTION": "Inné. NL Obtenez aléatoirement Orichalque, Batôn d'amplification ou l'Art de la guerre. NL Perdez cette relique à la fin du combat. NL Épuisement."
+    "DESCRIPTION": "Obtenez une Relique aléatoire. NL Perdez cette relique à la fin du combat. NL Épuisement.",
+    "UPGRADE_DESCRIPTION": "Inné. NL Obtenez une Relique aléatoire. NL Perdez cette relique à la fin du combat. NL Épuisement."
   },
   "${modId}:BlackFlareStar": {
     "NAME": "Trou noir",

@@ -894,17 +894,17 @@ marisa:PowerUp CHARGED
   JawWorm hp=40/40 block=0 powers=[]
   hand=[marisa:Spark, marisa:Defend_MRS] draw=[marisa:Strike_MRS, marisa:Strike_MRS, marisa:Strike_MRS, marisa:Strike_MRS, marisa:Defend_MRS, marisa:Defend_MRS, marisa:Defend_MRS, marisa:Defend_MRS] discard=[marisa:Strike_MRS, marisa:PowerUp] exhaust=[]
 marisa:PropBag BASE
-  player hp=75/75 block=0 powers=[marisa:PropBagPower(-1)] energy=3 gold=99 potions=[] relics=[Sundial(-1)]
+  player hp=75/75 block=0 powers=[marisa:PropBagPower(-1)] energy=3 gold=99 potions=[] relics=[Meat on the Bone(-1)]
   Cultist hp=52/52 block=0 powers=[]
   JawWorm hp=40/40 block=0 powers=[]
   hand=[marisa:Spark, marisa:Defend_MRS] draw=[marisa:Strike_MRS, marisa:Strike_MRS, marisa:Strike_MRS, marisa:Strike_MRS, marisa:Defend_MRS, marisa:Defend_MRS, marisa:Defend_MRS, marisa:Defend_MRS] discard=[marisa:Strike_MRS] exhaust=[marisa:PropBag]
 marisa:PropBag UPGRADED
-  player hp=75/75 block=0 powers=[marisa:PropBagPower(-1)] energy=3 gold=99 potions=[] relics=[Sundial(-1)]
+  player hp=75/75 block=0 powers=[marisa:PropBagPower(-1)] energy=3 gold=99 potions=[] relics=[Meat on the Bone(-1)]
   Cultist hp=52/52 block=0 powers=[]
   JawWorm hp=40/40 block=0 powers=[]
   hand=[marisa:Spark, marisa:Defend_MRS] draw=[marisa:Strike_MRS, marisa:Strike_MRS, marisa:Strike_MRS, marisa:Strike_MRS, marisa:Defend_MRS, marisa:Defend_MRS, marisa:Defend_MRS, marisa:Defend_MRS] discard=[marisa:Strike_MRS] exhaust=[marisa:PropBag+]
 marisa:PropBag CHARGED
-  player hp=75/75 block=0 powers=[marisa:ChargeUpPower(8), marisa:PropBagPower(-1)] energy=3 gold=99 potions=[] relics=[Sundial(-1)]
+  player hp=75/75 block=0 powers=[marisa:ChargeUpPower(8), marisa:PropBagPower(-1)] energy=3 gold=99 potions=[] relics=[Meat on the Bone(-1)]
   Cultist hp=52/52 block=0 powers=[]
   JawWorm hp=40/40 block=0 powers=[]
   hand=[marisa:Spark, marisa:Defend_MRS] draw=[marisa:Strike_MRS, marisa:Strike_MRS, marisa:Strike_MRS, marisa:Strike_MRS, marisa:Defend_MRS, marisa:Defend_MRS, marisa:Defend_MRS, marisa:Defend_MRS] discard=[marisa:Strike_MRS] exhaust=[marisa:PropBag]

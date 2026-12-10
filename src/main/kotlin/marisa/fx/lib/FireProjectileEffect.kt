@@ -31,6 +31,15 @@ class FireProjectileEffect : AbstractGameEffect() {
             if (projectile.shouldImpactFloor) { checkFloorCollision() }
             if (projectile.shouldImpactWall) { checkWallCollision() }
             if (projectile.shouldAccelerate) { checkAccelerate() }
+            checkOffScreen()
+        }
+    }
+
+    /** Ends a projectile once it has crossed the screen edge it flies toward. */
+    private fun checkOffScreen() {
+        val margin = projectile.width * projectile.scale
+        if (if (projectile.vX > 0) projectile.x > Settings.WIDTH + margin else projectile.x < -margin) {
+            isDone = true
         }
     }
 

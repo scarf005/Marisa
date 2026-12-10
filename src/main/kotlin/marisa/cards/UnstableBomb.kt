@@ -29,8 +29,11 @@ class UnstableBomb : MarisaCard(ID, "UnstableBomb", COST, CardType.ATTACK, CardR
     override fun calculateCardDamage(mo: AbstractMonster?) = applyPowers()
 
     override fun use(p: AbstractPlayer, unused: AbstractMonster?) {
-        val (min, max) = damage to block
-        addToBot(RandomDamageAction(4) { AbstractDungeon.cardRandomRng.random(min, max) })
+        val byRoll = (baseDamage..baseBlock).associateWith { damageByMonster(it) }
+        addToBot(RandomDamageAction(4) {
+            val roll = AbstractDungeon.cardRandomRng.random(baseDamage, baseBlock)
+            byRoll.getValue(roll)[it] ?: roll
+        })
     }
 
     override fun makeCopy(): AbstractCard = UnstableBomb()

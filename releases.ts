@@ -14,12 +14,10 @@ const body = changelogText.split("\n").slice(1).join("\n")
 export const jarPath = `build/libs/${modId}.jar`
 export const stsPath = join(SteamPath, "SlayTheSpire")
 
-const github = async () => {
+export const github = async () => {
   const artifact = `${jarPath}#MarisaContinued-${version}.jar`
-  const command =
-    $`gh release create --verify-tag --title ${title} --notes ${body} v${version} ${artifact}`
-  await command.printCommand()
-  await command.text()
+  await $`gh release create --verify-tag --title ${title} --notes ${body} v${version} ${artifact}`
+    .printCommand()
 }
 
 if (import.meta.main) {

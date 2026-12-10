@@ -1,5 +1,5 @@
 import { join } from "@std/path"
-import { basePath, changelogPath, jarPath, stsPath, version } from "./releases.ts"
+import { basePath, changelogPath, github, jarPath, stsPath, version } from "./releases.ts"
 import { verifyHardLink } from "./link/mod.ts"
 import { assertEquals, assertStringIncludes } from "@std/assert"
 import JSZip from "jszip"
@@ -58,4 +58,21 @@ Deno.test("changelog.md has correct version", async () => {
   const configs = await Promise.all(paths.map((x) => Deno.readTextFile(x)))
 
   configs.forEach((config) => assertStringIncludes(config, version))
+})
+
+Deno.test("github release runs gh once", async () => {
+  // a fake gh on PATH appends one line per run; a second run fails with "release already exists" on GitHub
+  const dir = await Deno.makeTempDir()
+  await Deno.writeTextFile(join(dir, "gh"), `#!/bin/sh\necho run >> "${dir}/runs"\n`, {
+    mode: 0o755,
+  })
+  const path = Deno.env.get("PATH")!
+  Deno.env.set("PATH", `${dir}:${path}`)
+  try {
+    await github()
+  } finally {
+    Deno.env.set("PATH", path)
+  }
+  assertEquals((await Deno.readTextFile(join(dir, "runs"))).trim().split("\n").length, 1)
+  await Deno.remove(dir, { recursive: true })
 })

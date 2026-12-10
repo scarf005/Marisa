@@ -373,8 +373,8 @@
   },
   "${modId}:PropBag": {
     "NAME": "便攜道具包",
-    "DESCRIPTION": "獲得 !M! 個隨機罕见 遺物 。 NL 戰鬥結束後失去。 NL 消耗",
-    "UPGRADE_DESCRIPTION": "固有 。 NL 獲得 !M! 個隨機罕见 遺物 。 NL 戰鬥結束後失去。 NL 消耗"
+    "DESCRIPTION": "獲得 !M! 個隨機遺物 。 NL 戰鬥結束後失去。 NL 消耗",
+    "UPGRADE_DESCRIPTION": "固有 。 NL 獲得 !M! 個隨機遺物 。 NL 戰鬥結束後失去。 NL 消耗"
   },
   "${modId}:BlackFlareStar": {
     "NAME": "黑耀星",

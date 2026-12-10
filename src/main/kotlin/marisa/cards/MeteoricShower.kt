@@ -12,7 +12,8 @@ class MeteoricShower : MarisaCard(ID, "meteoric", COST, CardType.ATTACK, CardRar
     }
 
     override fun use(p: AbstractPlayer, unused: AbstractMonster?) {
-        addToBot(MeteoricShowerAction(energyOnUse, damage, freeToPlayOnce))
+        val byMonster = damageByMonster()
+        addToBot(MeteoricShowerAction(energyOnUse, { byMonster[it] ?: damage }, freeToPlayOnce))
     }
 
     override fun makeCopy(): AbstractCard = MeteoricShower()

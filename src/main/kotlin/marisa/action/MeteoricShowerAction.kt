@@ -5,6 +5,7 @@ import com.megacrit.cardcrawl.cards.status.Burn
 import com.megacrit.cardcrawl.core.CardCrawlGame
 import com.megacrit.cardcrawl.core.Settings
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon
+import com.megacrit.cardcrawl.monsters.AbstractMonster
 import com.megacrit.cardcrawl.relics.ChemicalX
 import com.megacrit.cardcrawl.ui.panels.EnergyPanel
 import marisa.countRelic
@@ -13,7 +14,7 @@ import marisa.fx.MeteoricShowerEffect
 import marisa.p
 import marisa.partitionByType
 
-class MeteoricShowerAction(val energyOnUse: Int, val dmg: Int, val freeToPlay: Boolean) :
+class MeteoricShowerAction(val energyOnUse: Int, val dmg: (AbstractMonster) -> Int, val freeToPlay: Boolean) :
     AbstractGameAction() {
     init {
         actionType = ActionType.CARD_MANIPULATION
@@ -42,7 +43,7 @@ class MeteoricShowerAction(val energyOnUse: Int, val dmg: Int, val freeToPlay: B
             cards.clear()
 
             addToBot(MeteoricShowerEffect.toVfx(cnt))
-            addToBot(RandomDamageAction(cnt) { dmg })
+            addToBot(RandomDamageAction(cnt, dmg))
             AbstractDungeon.gridSelectScreen.selectedCards.clear()
             AbstractDungeon.player.hand.refreshHandLayout()
         }

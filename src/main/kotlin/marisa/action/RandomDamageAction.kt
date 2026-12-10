@@ -5,20 +5,23 @@ import com.megacrit.cardcrawl.actions.common.DamageAction
 import com.megacrit.cardcrawl.actions.utility.WaitAction
 import com.megacrit.cardcrawl.cards.DamageInfo
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon
+import com.megacrit.cardcrawl.monsters.AbstractMonster
 import marisa.p
 import marisa.runThenDone
 
 
+/** Hits a random enemy [numTimes] times, each for [getDamage] of the enemy hit. */
 class RandomDamageAction(
     private val numTimes: Int,
-    private val getDamage: () -> Int,
+    private val getDamage: (AbstractMonster) -> Int,
 ) : AbstractGameAction() {
 
     private fun doAttack() {
+        val target = AbstractDungeon.getMonsters().getRandomMonster(null, true, AbstractDungeon.cardRandomRng)
         marisa.addToTop(
             DamageAction(
-                AbstractDungeon.getMonsters().getRandomMonster(null, true, AbstractDungeon.cardRandomRng),
-                DamageInfo(p, getDamage()),
+                target,
+                DamageInfo(p, getDamage(target)),
                 AttackEffect.FIRE
             ),
             WaitAction(POST_ATTACK_WAIT_DUR),

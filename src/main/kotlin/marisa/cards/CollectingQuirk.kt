@@ -59,7 +59,8 @@ class CollectingQuirk : MarisaCard(ID, "collec", COST, CardType.ATTACK, CardRari
 
     override fun use(p: AbstractPlayer, unused: AbstractMonster?) {
         addToBot(CollectingQuirkEffect.toVfx())
-        addToBot(RandomDamageAction(counter) { damage })
+        val byMonster = damageByMonster()
+        addToBot(RandomDamageAction(counter) { byMonster[it] ?: damage })
     }
 
     override fun onMoveToDiscard() {

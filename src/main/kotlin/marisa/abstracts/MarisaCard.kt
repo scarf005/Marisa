@@ -2,7 +2,9 @@ package marisa.abstracts
 
 import basemod.abstracts.CustomCard
 import com.megacrit.cardcrawl.core.CardCrawlGame
+import com.megacrit.cardcrawl.dungeons.AbstractDungeon
 import com.megacrit.cardcrawl.localization.CardStrings
+import com.megacrit.cardcrawl.monsters.AbstractMonster
 import marisa.modPath
 import marisa.patches.AbstractCardEnum
 
@@ -22,4 +24,19 @@ abstract class MarisaCard(
     type, color, rarity, target,
 ) {
     protected val strings = cardStrings(id)
+
+    /**
+     * The damage of [base] to each monster, with the player's and that monster's powers, as an all-enemy attack
+     * deals it. Keeps the shown damage and block.
+     */
+    protected fun damageByMonster(base: Int = baseDamage): Map<AbstractMonster, Int> {
+        val shown = Triple(baseDamage, damage, block)
+        baseDamage = base
+        super.calculateCardDamage(null)
+        val byMonster = AbstractDungeon.getMonsters().monsters.zip(multiDamage.asList()).toMap()
+        baseDamage = shown.first
+        damage = shown.second
+        block = shown.third
+        return byMonster
+    }
 }

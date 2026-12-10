@@ -5,6 +5,7 @@ import com.megacrit.cardcrawl.actions.common.ApplyPowerAction
 import com.megacrit.cardcrawl.core.Settings
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon
 import com.megacrit.cardcrawl.relics.*
+import com.megacrit.cardcrawl.relics.AbstractRelic.RelicTier
 import marisa.MarisaContinued.Companion.logger
 import marisa.powers.Marisa.PropBagPower
 import marisa.random
@@ -16,22 +17,14 @@ class PropBagAction : AbstractGameAction() {
         duration = Settings.ACTION_DUR_FAST
     }
 
-    private fun relicWithCounters() =
-        listOf(LetterOpener(), Shuriken(), Kunai(), OrnamentalFan())
-            .onEach(AbstractRelic::atTurnStart)
-
-    private fun relics() = listOf(
-        MeatOnTheBone(), MummifiedHand(), BlueCandle(), AmplifyWand(),
-        GremlinHorn(), MercuryHourglass(), Sundial(),
-    )
-
     override fun update() {
         val p = AbstractDungeon.player
         logger.info("PropBagAction : Checking for relics")
 
-        val relics = (relics() + relicWithCounters())
-            .filterNot { p.hasRelic(it.relicId) }
-
+        // Roll the tier like a relic reward. Use the other tiers when the player has every relic of it.
+        val tiers = listOf(AbstractDungeon.returnRandomRelicTier(), RelicTier.COMMON, RelicTier.UNCOMMON, RelicTier.RARE)
+        val relics = tiers.distinct().map { tier -> relics(tier).filterNot { p.hasRelic(it.relicId) } }
+            .firstOrNull { it.isNotEmpty() }.orEmpty()
 
         when (relics.size) {
             0 -> {
@@ -45,5 +38,27 @@ class PropBagAction : AbstractGameAction() {
             }
         }
         isDone = true
+    }
+
+    companion object {
+        private fun relicWithCounters() =
+            listOf(LetterOpener(), Shuriken(), Kunai(), OrnamentalFan())
+                .onEach(AbstractRelic::atTurnStart)
+
+        /** The relics of [tier] that work when gained in the middle of a fight. */
+        internal fun relics(tier: RelicTier) = when (tier) {
+            RelicTier.COMMON -> listOf(
+                Anchor(), BagOfMarbles(), BronzeScales(), OddlySmoothStone(), Vajra(), Orichalcum(), RedSkull(),
+            )
+
+            RelicTier.UNCOMMON -> listOf(
+                MeatOnTheBone(), MummifiedHand(), BlueCandle(), AmplifyWand(),
+                GremlinHorn(), MercuryHourglass(), Sundial(),
+            ) + relicWithCounters()
+
+            else -> listOf(
+                FossilizedHelix(), ThreadAndNeedle(), Torii(), TungstenRod(), IceCream(), Calipers(), DeadBranch(),
+            )
+        }
     }
 }

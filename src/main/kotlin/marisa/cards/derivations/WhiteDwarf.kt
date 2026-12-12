@@ -21,6 +21,7 @@ class WhiteDwarf : MarisaCard(
     init {
         baseDamage = 0
         exhaust = true
+        cardsToPreview = Burn()
     }
 
     private fun damageImpl() = p.discardPile.size() * multiplier

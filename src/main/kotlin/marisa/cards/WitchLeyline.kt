@@ -17,6 +17,7 @@ class WitchLeyline : MarisaCard(ID, "leyline", COST, CardType.ATTACK, CardRarity
         baseDamage = ATTACK_DMG
         baseMagicNumber = BURN
         magicNumber = baseMagicNumber
+        cardsToPreview = Burn()
     }
 
     override fun use(p: AbstractPlayer, m: AbstractMonster?) {

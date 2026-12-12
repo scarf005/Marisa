@@ -32,7 +32,7 @@ class UltraShortWave : MarisaCard(ID, "ShortWave", COST, CardType.SKILL, CardRar
                 magicNumber
             )
         )
-        upgradeMagicNumber(damage)
+        upgradeMagicNumber(baseDamage)
         upgradeBlock(1)
     }
 

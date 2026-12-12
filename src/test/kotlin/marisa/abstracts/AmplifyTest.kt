@@ -1,8 +1,10 @@
 package marisa.abstracts
 
+import com.megacrit.cardcrawl.cards.red.Strike_Red
 import com.megacrit.cardcrawl.ui.panels.EnergyPanel
 import marisa.cards.Acceleration
 import marisa.cards.Defend_MRS
+import marisa.patches.GensokyoPatch
 import marisa.powers.Marisa.GrandCrossPower
 import marisa.powers.Marisa.MillisecondPulsarsPower
 import marisa.powers.Marisa.OneTimeOffPower
@@ -65,5 +67,16 @@ class AmplifyTest {
         AmplifyWand().instantObtain(player, 0, false)
         playAcceleration(energy = 3)
         assertEquals(4, player.currentBlock)
+    }
+
+    @Test
+    fun `amplifies a card of another mod for its extra energy, as Gensokyo's Twilight Spark asks`() {
+        val strike = Strike_Red().apply { costForTurn = 1 }
+        EnergyPanel.totalCount = 3
+        assertFalse(GensokyoPatch.Amplified(strike, 3))
+        assertEquals(1, strike.costForTurn)
+        EnergyPanel.totalCount = 4
+        assertTrue(GensokyoPatch.Amplified(strike, 3))
+        assertEquals(4, strike.costForTurn)
     }
 }

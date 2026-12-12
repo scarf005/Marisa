@@ -16,11 +16,8 @@ class Acceleration : AmplifiableCard(ID, "GuidingStar", COST, CardType.SKILL, Ca
 
     override fun applyPowersToBlock() {}
     override fun use(p: AbstractPlayer, unused: AbstractMonster?) {
-        addToBot(DrawCardAction(block))
-
-        if (tryAmplify()) {
-            addToBot(DrawCardAction(magicNumber))
-        }
+        // Draw all cards in one DrawCardAction, as Skim does, so that Sundial counts the same shuffles.
+        addToBot(DrawCardAction(block + if (tryAmplify()) magicNumber else 0))
     }
 
     override fun makeCopy(): AbstractCard = Acceleration()

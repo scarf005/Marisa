@@ -1,5 +1,8 @@
 package marisa.abstracts
 
+import com.megacrit.cardcrawl.cards.AbstractCard
+import com.megacrit.cardcrawl.cards.blue.Skim
+import com.megacrit.cardcrawl.relics.Sundial
 import com.megacrit.cardcrawl.ui.panels.EnergyPanel
 import marisa.cards.Acceleration
 import marisa.cards.Defend_MRS
@@ -65,5 +68,25 @@ class AmplifyTest {
         AmplifyWand().instantObtain(player, 0, false)
         playAcceleration(energy = 3)
         assertEquals(4, player.currentBlock)
+    }
+
+    /** Sundial's count after playing [card] with an empty draw pile and 2 cards in the discard pile. */
+    private fun shufflesOf(card: AbstractCard): Int {
+        player.drawPile.clear()
+        repeat(2) { player.discardPile.addToTop(Defend_MRS()) }
+        val sundial = Sundial().apply { instantObtain(player, 0, false); counter = 0 }
+        EnergyPanel.totalCount = 3
+        combat.play(card)
+        return sundial.counter
+    }
+
+    @Test
+    fun `counts 2 shuffles when Skim+ draws 4 with 2 cards in the discard pile`() {
+        assertEquals(2, shufflesOf(Skim().apply { upgrade() }))
+    }
+
+    @Test
+    fun `counts 2 shuffles when amplified Acceleration+ draws 4 with 2 cards in the discard pile`() {
+        assertEquals(2, shufflesOf(Acceleration().apply { upgrade() }))
     }
 }

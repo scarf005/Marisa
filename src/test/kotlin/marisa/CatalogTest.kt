@@ -106,7 +106,8 @@ class CatalogTest {
     fun `powers keep their type and text`() {
         val snapshot = powerClasses.joinToString("") { cls ->
             val power = newPower(cls, combat)
-            "${power.ID}\n  name=${power.name} | type=${power.type} | amount=${power.amount}" +
+            // Prop Bag numbers its power ids per game session.
+            "${power.ID.trimEnd(Char::isDigit)}\n  name=${power.name} | type=${power.type} | amount=${power.amount}" +
                 " | description=${power.description}\n"
         }
         assertSnapshot("powers", snapshot)

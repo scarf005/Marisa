@@ -108,6 +108,8 @@ val testModJar by tasks.registering(Jar::class) {
     archiveFileName.set("$modID.jar")
     destinationDirectory.set(layout.buildDirectory.dir("test-mod"))
     from(sourceSets.main.get().output) { exclude("ModTheSpire.json") }
+    // Patches that only tests apply, such as caches of what every fight loads again.
+    from(sourceSets.test.get().output) { include("marisa/testing/patches/**") }
     from(testModInfo)
 }
 

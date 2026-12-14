@@ -3,6 +3,7 @@ package marisa.abstracts
 import com.badlogic.gdx.graphics.g2d.SpriteBatch
 import com.evacipated.cardcrawl.modthespire.lib.SpireOverride
 import com.evacipated.cardcrawl.modthespire.lib.SpireSuper
+import com.megacrit.cardcrawl.cards.AbstractCard
 import com.megacrit.cardcrawl.characters.AbstractPlayer
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon
 import com.megacrit.cardcrawl.ui.panels.EnergyPanel
@@ -37,44 +38,39 @@ private fun isAmplifyDisabled(): Boolean {
     }
 }
 
+private fun AbstractCard.isFreeAmplify(): Boolean {
+    val player = p ?: return false
+    return player.hasPower(MillisecondPulsarsPower.POWER_ID) || player.hasPower(PulseMagicPower.POWER_ID) ||
+        freeToPlayOnce
+}
+
+private fun AbstractCard.canPayAmplify(extra: Int) = EnergyPanel.totalCount >= costForTurn + extra
+
+private fun AbstractCard.canAmplify(extra: Int) = !isAmplifyDisabled() && (isFreeAmplify() || canPayAmplify(extra))
+
+private fun AbstractCard.amplifyCostToPay(extra: Int) =
+    if (!isAmplifyDisabled() && !isFreeAmplify() && canPayAmplify(extra)) extra else 0
+
+/** Amplifies this card for [extra] more energy when possible and returns whether it did, for cards of any mod. */
+fun AbstractCard.amplify(extra: Int): Boolean {
+    val isAmplified = canAmplify(extra)
+    if (isAmplified) {
+        applyAmplify()
+    }
+    costForTurn += amplifyCostToPay(extra)
+    return isAmplified
+}
+
 abstract class AmplifiableCard(
     id: String, image: String, cost: Int, type: CardType, rarity: CardRarity, target: CardTarget,
 ) : MarisaCard(id, image, cost, type, rarity, target) {
     var amplifyCost = 1
-    private val actualCost get() = costForTurn + additionalCostToPay
-    private val canPayAmplify get() = EnergyPanel.totalCount >= costForTurn + amplifyCost
-    private val isFreeAmplify: Boolean
-        get() {
-            val player = p
-            return when {
-                player == null -> false
-                player.hasPower(MillisecondPulsarsPower.POWER_ID) -> true
-                player.hasPower(PulseMagicPower.POWER_ID) -> true
-                freeToPlayOnce -> true
-                else -> false
-            }
-        }
-
-    private val canAmplify: Boolean
-        get() = when {
-            isAmplifyDisabled() -> false
-            isFreeAmplify -> true
-            canPayAmplify -> true
-            else -> false
-        }
-
-    private val additionalCostToPay
-        get() = when {
-            isAmplifyDisabled() -> 0
-            isFreeAmplify -> 0
-            canPayAmplify -> amplifyCost
-            else -> 0
-        }
+    private val actualCost get() = costForTurn + amplifyCostToPay(amplifyCost)
 
     @SpireOverride
     protected fun renderEnergy(sb: SpriteBatch) {
         val tmpCostModified = isCostModifiedForTurn
-        isCostModifiedForTurn = isCostModifiedForTurn || canAmplify
+        isCostModifiedForTurn = isCostModifiedForTurn || canAmplify(amplifyCost)
         SpireSuper.call<SpriteBatch>(sb)
         isCostModifiedForTurn = tmpCostModified
     }
@@ -87,17 +83,11 @@ abstract class AmplifiableCard(
 
 
     override fun triggerOnGlowCheck() {
-        val color = if (canAmplify) GOLD_BORDER_GLOW_COLOR else BLUE_BORDER_GLOW_COLOR
+        val color = if (canAmplify(amplifyCost)) GOLD_BORDER_GLOW_COLOR else BLUE_BORDER_GLOW_COLOR
         glowColor = color.cpy()
     }
 
-    fun tryAmplify(): Boolean {
-        val isAmplified: Boolean = canAmplify
-        if (isAmplified) {
-            applyAmplify()
-        }
-        costForTurn += additionalCostToPay
-        logger.info("$name: { isAmplified: $isAmplified, totalCost: $costForTurn }")
-        return isAmplified
+    fun tryAmplify(): Boolean = amplify(amplifyCost).also {
+        logger.info("$name: { isAmplified: $it, totalCost: $costForTurn }")
     }
 }

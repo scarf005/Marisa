@@ -4,7 +4,6 @@ import basemod.BaseMod
 import com.badlogic.gdx.Application
 import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.Graphics
-import com.badlogic.gdx.backends.headless.HeadlessFiles
 import com.badlogic.gdx.backends.headless.HeadlessNativesLoader
 import com.badlogic.gdx.backends.headless.mock.audio.MockAudio
 import com.badlogic.gdx.backends.headless.mock.graphics.MockGraphics
@@ -40,7 +39,7 @@ import java.nio.IntBuffer
 object Game {
     init {
         HeadlessNativesLoader.load()
-        Gdx.files = HeadlessFiles()
+        Gdx.files = BlankImageFiles()
         Gdx.graphics = object : MockGraphics() {
             val mode = object : Graphics.DisplayMode(1920, 1080, 60, 32) {}
             override fun getDisplayMode() = mode

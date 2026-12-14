@@ -1,0 +1,16 @@
+{
+  "${modId}:RampagingMagicTools": {
+    "NAME": "Szalejące magiczne narzędzia",
+    "FLAVOR": "Minęło tyle czasu, odkąd ktoś ich używał. Kto wie, co się może stać?",
+    "DESCRIPTIONS": [
+      "Zyskaj [E] na początku każdej tury. NL Na początku każdej walki nałóż na siebie losowy negatywny lub pozytywny efekt ( #b2 pkt. #yKruchości, #b2 pkt. #ySłabości, #b2 pkt. #yWrażliwości, #b3 pkt. #yTrucizny, #b8 pkt. #yŁadowania )."
+    ]
+  },
+  "${modId}:SproutingBranch": {
+    "NAME": "Kiełkująca gałąź",
+    "FLAVOR": "Uschnięta gałąź ożyła w dłoni Marisy, jakież to poetyckie.",
+    "DESCRIPTIONS": [
+      "Na początku walki zyskaj #b5 pkt. #yRegeneracji."
+    ]
+  }
+}

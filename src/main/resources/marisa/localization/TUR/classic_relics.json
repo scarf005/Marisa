@@ -1,0 +1,16 @@
+{
+  "${modId}:RampagingMagicTools": {
+    "NAME": "Çılgın Büyü Aleti",
+    "FLAVOR": "Uzun zamandır kimse kullanmadı. Ne olacağını kim bilir?",
+    "DESCRIPTIONS": [
+      "Her tur başında [E] kazan. NL Her dövüş başında üzerine rastgele bir olumsuz veya olumlu etki uygula ( #b2 #yKırılgan , #b2 #yZayıf , #b2 #ySavunmasız , #b3 #yZehir , #b8 #yŞarj )."
+    ]
+  },
+  "${modId}:SproutingBranch": {
+    "NAME": "Filizlenen Dal",
+    "FLAVOR": "Ölü dal Marisa'nın elinde canlandı, ne kadar şiirsel.",
+    "DESCRIPTIONS": [
+      "Dövüş başında #b5 #yYenilenme kazan."
+    ]
+  }
+}

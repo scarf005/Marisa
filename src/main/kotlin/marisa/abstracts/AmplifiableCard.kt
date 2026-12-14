@@ -8,6 +8,7 @@ import com.megacrit.cardcrawl.characters.AbstractPlayer
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon
 import com.megacrit.cardcrawl.ui.panels.EnergyPanel
 import marisa.ApplyPowerToPlayerAction
+import marisa.MarisaContinued.Companion.isClassic
 import marisa.MarisaContinued.Companion.logger
 import marisa.addToTop
 import marisa.powers.Marisa.*
@@ -41,7 +42,7 @@ private fun isAmplifyDisabled(): Boolean {
 private fun AbstractCard.isFreeAmplify(): Boolean {
     val player = p ?: return false
     return player.hasPower(MillisecondPulsarsPower.POWER_ID) || player.hasPower(PulseMagicPower.POWER_ID) ||
-        freeToPlayOnce
+        freeToPlayOnce || (isClassic && purgeOnUse)
 }
 
 private fun AbstractCard.canPayAmplify(extra: Int) = EnergyPanel.totalCount >= costForTurn + extra

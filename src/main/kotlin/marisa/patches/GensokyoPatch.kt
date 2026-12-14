@@ -9,6 +9,7 @@ import javassist.expr.ExprEditor
 import javassist.expr.MethodCall
 import marisa.abstracts.amplify
 import marisa.modName
+import org.apache.logging.log4j.LogManager
 
 /**
  * Gensokyo (https://steamcommunity.com/sharedfiles/filedetails/?id=1943540698) adds its Marisa events, relics and
@@ -18,6 +19,8 @@ import marisa.modName
 @Suppress("unused")
 @SpirePatch(cls = "Gensokyo.GensokyoMod", method = SpirePatch.STATICINITIALIZER, optional = true)
 object GensokyoPatch {
+    private val logger = LogManager.getLogger(GensokyoPatch::class.java.name)
+
     private val classes = ClassMap().apply {
         put("ThMod.ThMod", GensokyoPatch::class.java.name)
         put("ThMod.characters.Marisa", marisa.characters.Marisa::class.java.name)
@@ -47,13 +50,15 @@ object GensokyoPatch {
     @SpireRawPatch
     fun raw(behavior: CtBehavior) {
         val pool = behavior.declaringClass.classPool
+        // A Gensokyo update can rename or remove any of these, and a missing class must not stop the game.
+        fun find(name: String) = pool.getOrNull(name) ?: null.also { logger.warn("Gensokyo has no $name, skipping it") }
         listOf(
             "Gensokyo.GensokyoMod", "Gensokyo.util.EventFilter", "Gensokyo.monsters.act1.Animal",
             "Gensokyo.monsters.act1.Reimu", "Gensokyo.cards.MarisaTwilightSpark",
             "Gensokyo.events.act1.marisaEvents.AnOldGhost", "Gensokyo.events.act1.marisaEvents.Walpurgisnacht",
-        ).map(pool::get).forEach { it.replaceClassName(classes) }
+        ).mapNotNull(::find).forEach { it.replaceClassName(classes) }
         behavior.declaringClass.instrument(modId)
-        pool.get("Gensokyo.events.act1.marisaEvents.AnOldGhost").instrument(cardIds)
+        find("Gensokyo.events.act1.marisaEvents.AnOldGhost")?.instrument(cardIds)
     }
 
     /** Twilight Spark calls this in place of `ThMod.Amplified`. */

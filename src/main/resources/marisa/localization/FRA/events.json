@@ -1,0 +1,34 @@
+{
+  "Mushrooms_MRS": {
+    "NAME": "Champignons",
+    "DESCRIPTIONS": [
+      "Vous cédez à une envie de manger contre nature. Champignon après champignon, vous sombrez dans un état second et perdez connaissance. À votre réveil, vous vous sentez très étrange. NL Vous #grécupérez #b25% de vos PV, mais vous êtes aussi #rinfecté.",
+      "#r@Embuscade!!@ NL Des rongeurs infestés par les champignons surgissent de nulle part !",
+      "Vous entrez dans un couloir rempli de #b~champignons~ #b~aux~ #b~couleurs~ #b~hypnotiques.~ NL Ces champignons ne ressemblent à aucun de ceux que vous avez vus jusqu'ici. NL Vous voulez en cueillir quelques-uns, mais une étrange envie vous pousse à en manger #b~un...~"
+    ],
+    "OPTIONS": [
+      "[Cueillir] #rMettez #rles #rchampignons #ren #rcolère.",
+      "[Manger] #gRécupérez #g",
+      " #gPV. #rDevenez #rmaudit #r- #rParasite.",
+      "[Combattre]",
+      "[Partir]"
+    ]
+  },
+  "OrinTheCat": {
+    "NAME": "Chat noir",
+    "DESCRIPTIONS": [
+      "Un #ychat #bnoir surgi de nulle part s'arrête devant vous et vous barre la route. NL Le chat empeste #r~la~ #r~Mort~ #r~et~ #r~le~ #r~Malheur~ . Quand il vous regarde, un frisson vous parcourt l'échine. NL Il vous miaule dessus pour attirer votre attention.",
+      "On dirait que le chat ne compte pas vous laisser partir comme ça. Il sort ses griffes et ses crocs et se jette sur vous...",
+      "Le chat semble satisfait et s'enfuit, mais l'odeur de #r~la~ #r~Mort~ #r~et~ #r~du~ #r~Malheur~ persiste...",
+      "Le chat saute dans vos bras... On dirait que vous avez de la compagnie maintenant.",
+      "Voyant que vous l'ignorez, le chat s'en va."
+    ],
+    "OPTIONS": [
+      "[Caresser le chat] #rDevenez #rmaudit #r- #rSpectre.",
+      "[Ignorer le chat] #gEssayez #gde #gpartir #gimmédiatement.",
+      "[Combattre]",
+      "[Partir]",
+      "[Caresser le chat]"
+    ]
+  }
+}

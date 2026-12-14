@@ -68,6 +68,8 @@ class LocalizationTest {
         GameLanguage.ZHS to listOf("消耗", "抽牌堆", "蓄力"),
         GameLanguage.ZHT to listOf("消耗", "抽卡堆", "蓄力"),
         GameLanguage.SPA to listOf("Agota", "pila de robo", "Carga"),
+        GameLanguage.POL to listOf("Wykluczenie", "stosu rozgrywającego", "Ładowania"),
+        GameLanguage.TUR to listOf("Tüket", "Çekme yığını", "Şarj"),
         // Without its own files, Russian falls back to English.
         GameLanguage.RUS to listOf("Exhaust", "draw pile", "Charge-up"),
     )

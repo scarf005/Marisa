@@ -1,0 +1,20 @@
+{
+  "${modId}:BlazeAway": {
+    "NAME": "Ogniowa salwa",
+    "DESCRIPTION": "Zagraj ostatnią kartę Ataku zagraną w tej turze !M! raz(y).",
+    "EXTENDED_DESCRIPTION": [
+      " NL (Ostatni Atak: ",
+      ").",
+      " NL (W tej turze nie zagrano jeszcze Ataku.)"
+    ]
+  },
+  "${modId}:Acceleration": {
+    "NAME": "Przyspieszenie",
+    "DESCRIPTION": "Dobierz !B! karty z góry stosu rozgrywającego. NL Wzmocnienie [E] : Dobierz o !M! więcej."
+  },
+  "${modId}:OneTimeOff": {
+    "NAME": "Jednorazowa przerwa",
+    "DESCRIPTION": "Zyskaj !B! pkt. Bloku. Nie możesz aktywować efektów Wzmocnienia ani zużywać Ładowania w tej turze. NL W następnej turze dobierz !M! kart(y).",
+    "UPGRADE_DESCRIPTION": "Zyskaj !B! pkt. Bloku. Nie możesz aktywować efektów Wzmocnienia ani zużywać Ładowania w tej turze. NL W następnej turze dobierz !M! kart(y)."
+  }
+}

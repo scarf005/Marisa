@@ -1,0 +1,20 @@
+{
+  "${modId}:BlazeAway": {
+    "NAME": "Alev Saçışı",
+    "DESCRIPTION": "Bu tur oynadığın son Saldırıyı !M! kez oyna.",
+    "EXTENDED_DESCRIPTION": [
+      " NL (Son Saldırı : ",
+      " ).",
+      " NL (Bu tur henüz Saldırı oynamadın.)"
+    ]
+  },
+  "${modId}:Acceleration": {
+    "NAME": "Hızlanma",
+    "DESCRIPTION": "Çekme yığınının üstündeki !B! kartı çek. NL Yükselt [E] : !M! kart daha çek."
+  },
+  "${modId}:OneTimeOff": {
+    "NAME": "Bir Kez Ara",
+    "DESCRIPTION": "!B! Blok kazan. Bu tur Yükselt etkilerini kullanamaz ve Şarj harcayamazsın. NL Sonraki tur !M! kart çek.",
+    "UPGRADE_DESCRIPTION": "!B! Blok kazan. Bu tur Yükselt etkilerini kullanamaz ve Şarj harcayamazsın. NL Sonraki tur !M! kart çek."
+  }
+}

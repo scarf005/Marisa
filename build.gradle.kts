@@ -94,6 +94,14 @@ dependencies {
 }
 
 val gameJava = "$gameDir/jre/bin/java"
+
+/** Holds only PatchGame, so that editing a test does not patch the game again. */
+val patcher: SourceSet by sourceSets.creating
+dependencies {
+    "patcherImplementation"(kotlin("stdlib-jdk8"))
+    "patcherCompileOnly"(fileTree(modTheSpireDir))
+}
+
 val patchedGame = layout.buildDirectory.dir("patched")
 
 val testModInfo by tasks.registering {
@@ -120,9 +128,9 @@ val patchGame by tasks.registering(JavaExec::class) {
     executable = gameJava
     mainClass.set("marisa.testing.PatchGameKt")
     workingDir(layout.buildDirectory)
-    classpath = sourceSets.test.get().output.classesDirs +
+    classpath = patcher.output.classesDirs +
         files("$modTheSpireDir/ModTheSpire.jar", "$gameDir/desktop-1.0.jar") +
-        configurations.testRuntimeClasspath.get().filter { it.name.startsWith("kotlin-stdlib") || it.name.startsWith("annotations") }
+        configurations["patcherRuntimeClasspath"].filter { it.name.startsWith("kotlin-stdlib") || it.name.startsWith("annotations") }
     inputs.files(testMods)
     outputs.dir(patchedGame)
     argumentProviders.add { listOf(patchedGame.get().asFile.path, "$gameDir/desktop-1.0.jar") + testMods.map { it.path } }

@@ -71,6 +71,8 @@ body:
         - Simplified Chinese (ZHS)
         - Traditional Chinese (ZHT)
         - Spanish (SPA)
+        - Polish (POL)
+        - Turkish (TUR)
     validations:
       required: true
 

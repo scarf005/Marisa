@@ -1,0 +1,8 @@
+# Only rules that stop code from getting past the null checks of the compiler.
+potential-bugs:
+  # value!!
+  UnsafeCallOnNullableType:
+    active: true
+  # value as Type
+  CastNullableToNonNullableType:
+    active: true

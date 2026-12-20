@@ -56,13 +56,21 @@ Kotlin tests need JDK 17 for Gradle and the game (with its bundled `jre/`), Base
 ./gradlew test
 ```
 
-CI cannot run the Kotlin tests, because it does not have the game. `releases.ts` runs them and uploads nothing when they fail.
+Run the tests and [detekt](https://detekt.dev) together before you push:
+
+```sh
+./gradlew check
+```
+
+CI cannot run either, because it does not have the game. `releases.ts` runs both and uploads nothing when one fails.
 
 Tests do not need the generated `docs/changelog/` files. Packaging and publishing need them.
 
 `patchGame` applies the ModTheSpire patches of BaseMod and this mod to the game classes. The tests then boot that patched game headlessly on the game's own JRE and play cards in a first-act fight. Configs and preferences go to `build/test-workdir/`. The report is in `build/reports/tests/test/index.html`.
 
 The game has no nullability annotations, so Kotlin does not check the nulls that it returns. `annotateNullable` marks the game members listed in `src/patcher/kotlin/marisa/compile/AnnotateNullable.kt` as `@Nullable` for the compiler, and using one without a null check does not compile. Add a member to the list when it can be null.
+
+`detekt` rejects `value!!` and `value as Type` when the value can be null, because both get past that check. It also rejects `as` on a game value that is not in the list, but not `!!` on one. `detekt.yml` lists its rules.
 
 Snapshots in `src/test/snapshots/` record every card, relic, potion and power, what each card does when played, a turn with each power and relic, fights against Orin and Zombie Fairy, and the choices of the mod's events. After an intended change, review and rewrite them with:
 

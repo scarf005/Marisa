@@ -114,8 +114,8 @@ class FireProjectileEffect : AbstractGameEffect() {
                 projectile.rotation,
                 0,
                 0,
-                projectile.texture!!.width,
-                projectile.texture!!.height,
+                projectile.texture.width,
+                projectile.texture.height,
                 false,
                 false
             )
@@ -124,9 +124,7 @@ class FireProjectileEffect : AbstractGameEffect() {
     }
 
     override fun dispose() {}
-    class ProjectileData {
-        @JvmField
-        var texture: Texture? = null
+    class ProjectileData(@JvmField val texture: Texture) {
         @JvmField
         var x = 0f
         @JvmField
@@ -197,8 +195,7 @@ class FireProjectileEffect : AbstractGameEffect() {
     }
 
     fun createCollectingQuirkProjectileData(img: Texture, relicCount: Int, flipped: Boolean, scale: Float): ProjectileData {
-        val data = ProjectileData()
-        data.texture = img
+        val data = ProjectileData(img)
         data.width = 128f
         data.height = 128f
         data.shouldAccelerate = true
@@ -223,8 +220,7 @@ class FireProjectileEffect : AbstractGameEffect() {
     }
 
     fun createMeteoricShowerProjectileData(numHits: Int, flipped: Boolean, scale: Float): ProjectileData {
-        val data = ProjectileData()
-        data.texture = MeteoricShowerEffect.METEORIC_SHOWER_PROJECTILE
+        val data = ProjectileData(MeteoricShowerEffect.METEORIC_SHOWER_PROJECTILE)
         data.shouldImpactFloor = true
         data.width = 64f
         data.height = 64f

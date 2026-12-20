@@ -20,9 +20,9 @@ export const github = async () => {
     .printCommand()
 }
 
-/** Runs the Kotlin tests, which CI cannot run without the game, and uploads only if they pass. */
+/** Runs the Kotlin tests and detekt, which CI cannot run without the game, and uploads only if they pass. */
 export const uploadIfTestsPass = async (upload: () => PromiseLike<unknown>) => {
-  await $`./gradlew test`.printCommand()
+  await $`./gradlew check`.printCommand()
   await upload()
 }
 

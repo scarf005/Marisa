@@ -24,8 +24,9 @@ class ChargeUpSpray : MarisaCard(ID, "ChargeUpSpray", COST, CardType.ATTACK, Car
     override fun use(p: AbstractPlayer, m: AbstractMonster?) {
         val cnt = if (p.hasRelic(SimpleLauncher.ID)) 6 else 8
 
-        if (p.hasPower(ChargeUpPower.POWER_ID) && !p.hasPower(OneTimeOffPlusPower.POWER_ID)) {
-            if (p.getPower(ChargeUpPower.POWER_ID).amount >= cnt) {
+        val chargeUp = p.getPower(ChargeUpPower.POWER_ID)
+        if (chargeUp != null && !p.hasPower(OneTimeOffPlusPower.POWER_ID)) {
+            if (chargeUp.amount >= cnt) {
                 AbstractDungeon.actionManager.addToTop(
                     DrawCardAction(AbstractDungeon.player, magicNumber)
                 )

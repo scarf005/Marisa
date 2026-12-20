@@ -17,8 +17,9 @@ class EnergyRecoil : MarisaCard(ID, "recoil", COST, CardType.SKILL, CardRarity.U
     override fun applyPowers() {
         val p = AbstractDungeon.player
         baseBlock = (if (upgraded) 3 else 0)
-        if (p.hasPower(ChargeUpPower.POWER_ID)) {
-            baseBlock += p.getPower(ChargeUpPower.POWER_ID).amount
+        val chargeUp = p.getPower(ChargeUpPower.POWER_ID)
+        if (chargeUp != null) {
+            baseBlock += chargeUp.amount
             super.applyPowers()
         }
         if (block > 0) {

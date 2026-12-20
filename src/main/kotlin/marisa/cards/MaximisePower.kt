@@ -24,7 +24,7 @@ class MaximisePower : MarisaCard(ID, "maxPower", COST, CardType.SKILL, CardRarit
             ?.takeIf { it.amount > 0 }
             ?.let { power ->
                 addToBot(
-                    GainEnergyAction(p.getPower(ChargeUpPower.POWER_ID).amount)
+                    GainEnergyAction(power.amount)
                 )
                 power.amount = 0
             }

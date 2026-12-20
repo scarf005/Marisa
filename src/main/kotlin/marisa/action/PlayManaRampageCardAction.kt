@@ -6,7 +6,6 @@ import com.megacrit.cardcrawl.cards.AbstractCard.CardType
 import com.megacrit.cardcrawl.cards.CardQueueItem
 import com.megacrit.cardcrawl.core.Settings
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon
-import com.megacrit.cardcrawl.monsters.AbstractMonster
 import marisa.MarisaContinued
 
 class PlayManaRampageCardAction internal constructor(upgraded: Boolean) : AbstractGameAction() {
@@ -18,7 +17,12 @@ class PlayManaRampageCardAction internal constructor(upgraded: Boolean) : Abstra
     }
 
     override fun update() {
-        target = AbstractDungeon.getMonsters().getRandomMonster(null, true, AbstractDungeon.cardRandomRng)
+        val target = AbstractDungeon.getMonsters().getRandomMonster(null, true, AbstractDungeon.cardRandomRng)
+        // No enemy can be hit, such as while the last one changes form.
+        if (target == null) {
+            isDone = true
+            return
+        }
         val card = AbstractDungeon.returnTrulyRandomCardInCombat(CardType.ATTACK).makeCopy()
         if (upgraded) {
             card.upgrade()
@@ -43,7 +47,7 @@ class PlayManaRampageCardAction internal constructor(upgraded: Boolean) : Abstra
         AbstractDungeon.actionManager.currentAction = null
         AbstractDungeon.actionManager.addToTop(this)
         AbstractDungeon.actionManager.cardQueue.add(
-            CardQueueItem(card, target as AbstractMonster)
+            CardQueueItem(card, target)
         )
         if (!Settings.FAST_MODE) {
             AbstractDungeon.actionManager.addToTop(WaitAction(Settings.ACTION_DUR_MED))

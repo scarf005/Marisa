@@ -69,7 +69,16 @@ plugins {
     application
     java
     kotlin("jvm") version "2.0.0"
+    id("io.gitlab.arturbosch.detekt") version "1.23.7"
 }
+
+detekt {
+    config.setFrom("detekt.yml")
+}
+
+// The rules need the types of the game, which only detektMain reads.
+tasks.detekt { enabled = false }
+tasks.check { dependsOn("detektMain") }
 
 repositories {
     mavenCentral()

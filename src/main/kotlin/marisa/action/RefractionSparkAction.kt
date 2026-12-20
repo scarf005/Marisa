@@ -17,6 +17,7 @@ class RefractionSparkAction(target: AbstractCreature?, private val info: DamageI
     }
 
     override fun update() {
+        val target = target
         if (duration == 0.1f && target != null) {
             AbstractDungeon.effectList.add(
                 FlashAtkImgEffect(

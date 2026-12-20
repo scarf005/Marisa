@@ -20,6 +20,7 @@ class RobberyDamageAction(target: AbstractCreature?, private val info: DamageInf
     }
 
     override fun update() {
+        val target = target
         if (duration == 0.1f && target != null) {
             AbstractDungeon.effectList.add(
                 FlashAtkImgEffect(

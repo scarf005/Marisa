@@ -23,6 +23,7 @@ class TreasureHunterDamageAction(target: AbstractCreature?, private val info: Da
     }
 
     override fun update() {
+        val target = target
         if (duration == 0.1f && target != null) {
             AbstractDungeon.effectList.add(
                 FlashAtkImgEffect(

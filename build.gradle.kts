@@ -76,10 +76,15 @@ repositories {
     gradlePluginPortal()
 }
 
+/** Game classes with `@Nullable` members, which Kotlin makes the mod check for null. */
+val nullableGame = layout.buildDirectory.file("nullable/nullable.jar")
+
 dependencies {
     implementation(kotlin("reflect"))
     implementation(kotlin("stdlib-jdk8"))
 
+    // Before the game, so that the compiler reads these classes from here. The mod jar does not contain them.
+    compileOnly(files(nullableGame).builtBy("annotateNullable"))
     compileOnly("com.google.code.gson:gson:2.10.1")
     compileOnly(files("$gameDir/desktop-1.0.jar"))
     compileOnly(fileTree(modTheSpireDir))
@@ -95,11 +100,23 @@ dependencies {
 
 val gameJava = "$gameDir/jre/bin/java"
 
-/** Holds only PatchGame, so that editing a test does not patch the game again. */
+/** Holds only tools that write game classes, so that editing a test does not patch the game again. */
 val patcher: SourceSet by sourceSets.creating
 dependencies {
     "patcherImplementation"(kotlin("stdlib-jdk8"))
     "patcherCompileOnly"(fileTree(modTheSpireDir))
+}
+
+val patcherClasspath = patcher.output.classesDirs + files("$modTheSpireDir/ModTheSpire.jar", "$gameDir/desktop-1.0.jar") +
+    configurations["patcherRuntimeClasspath"].filter { it.name.startsWith("kotlin-stdlib") || it.name.startsWith("annotations") }
+
+tasks.register<JavaExec>("annotateNullable") {
+    description = "Writes the game classes that have nullable members, for the Kotlin compiler."
+    executable = gameJava
+    mainClass.set("marisa.compile.AnnotateNullableKt")
+    classpath = patcherClasspath
+    outputs.file(nullableGame)
+    argumentProviders.add { listOf(nullableGame.get().asFile.path, "$gameDir/desktop-1.0.jar") }
 }
 
 val patchedGame = layout.buildDirectory.dir("patched")
@@ -128,9 +145,7 @@ val patchGame by tasks.registering(JavaExec::class) {
     executable = gameJava
     mainClass.set("marisa.testing.PatchGameKt")
     workingDir(layout.buildDirectory)
-    classpath = patcher.output.classesDirs +
-        files("$modTheSpireDir/ModTheSpire.jar", "$gameDir/desktop-1.0.jar") +
-        configurations["patcherRuntimeClasspath"].filter { it.name.startsWith("kotlin-stdlib") || it.name.startsWith("annotations") }
+    classpath = patcherClasspath
     inputs.files(testMods)
     outputs.dir(patchedGame)
     argumentProviders.add { listOf(patchedGame.get().asFile.path, "$gameDir/desktop-1.0.jar") + testMods.map { it.path } }

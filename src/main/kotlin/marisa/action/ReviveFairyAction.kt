@@ -27,6 +27,7 @@ class ReviveFairyAction(target: AbstractMonster, source: AbstractCreature?) : Ab
     }
 
     override fun update() {
+        val target = target
         if (target is ZombieFairy) {
             MarisaContinued.logger.info("ReviveFairyAction : setting values;")
             val fairy = target as ZombieFairy
@@ -63,7 +64,7 @@ class ReviveFairyAction(target: AbstractMonster, source: AbstractCreature?) : Ab
             fairy.rollMove()
             MarisaContinued.logger.info("ReviveFairyAction : done applying power;")
         } else {
-            MarisaContinued.logger.info("""ReviveFairyAction : error : target is not ZombieFairy : ${target.name}""")
+            MarisaContinued.logger.info("""ReviveFairyAction : error : target is not ZombieFairy : ${target?.name}""")
         }
         isDone = true
     }

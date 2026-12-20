@@ -15,6 +15,7 @@ class _6AAction(target: AbstractCreature?, private val info: DamageInfo) : Abstr
     }
 
     override fun update() {
+        val target = target
         if (duration == 0.1f && target != null) {
             AbstractDungeon.effectList.add(
                 FlashAtkImgEffect(

@@ -20,14 +20,20 @@ export const github = async () => {
     .printCommand()
 }
 
+/** Runs the Kotlin tests, which CI cannot run without the game, and uploads only if they pass. */
+export const uploadIfTestsPass = async (upload: () => PromiseLike<unknown>) => {
+  await $`./gradlew test`.printCommand()
+  await upload()
+}
+
 if (import.meta.main) {
   switch (Deno.args[0]) {
     case "github": {
-      await github()
+      await uploadIfTestsPass(github)
       break
     }
     case "steam": {
-      await $`java -jar mod-uploader.jar upload -w ${modId}/`.cwd(stsPath)
+      await uploadIfTestsPass(() => $`java -jar mod-uploader.jar upload -w ${modId}/`.cwd(stsPath))
       break
     }
     default: {

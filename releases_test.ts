@@ -1,7 +1,15 @@
 import { join } from "@std/path"
-import { basePath, changelogPath, github, jarPath, stsPath, version } from "./releases.ts"
+import {
+  basePath,
+  changelogPath,
+  github,
+  jarPath,
+  stsPath,
+  uploadIfTestsPass,
+  version,
+} from "./releases.ts"
 import { verifyHardLink } from "./link/mod.ts"
-import { assertEquals, assertStringIncludes } from "@std/assert"
+import { assertEquals, assertRejects, assertStringIncludes } from "@std/assert"
 import JSZip from "jszip"
 import { modId } from "./paths.ts"
 
@@ -76,3 +84,23 @@ Deno.test("github release runs gh once", async () => {
   assertEquals((await Deno.readTextFile(join(dir, "runs"))).trim().split("\n").length, 1)
   await Deno.remove(dir, { recursive: true })
 })
+
+for (const [result, exitCode] of [["pass", 0], ["fail", 1]] as const) {
+  Deno.test(`a release uploads ${exitCode ? "nothing" : "once"} when the Kotlin tests ${result}`, async () => {
+    // a fake gradlew in the working directory stands in for the tests
+    const dir = await Deno.makeTempDir()
+    await Deno.writeTextFile(join(dir, "gradlew"), `#!/bin/sh\nexit ${exitCode}\n`, { mode: 0o755 })
+    const cwd = Deno.cwd()
+    let uploads = 0
+    const release = () => uploadIfTestsPass(() => Promise.resolve(uploads++))
+    Deno.chdir(dir)
+    try {
+      if (exitCode) await assertRejects(release)
+      else await release()
+    } finally {
+      Deno.chdir(cwd)
+    }
+    assertEquals(uploads, exitCode ? 0 : 1)
+    await Deno.remove(dir, { recursive: true })
+  })
+}

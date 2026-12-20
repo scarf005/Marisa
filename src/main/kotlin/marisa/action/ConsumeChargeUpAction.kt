@@ -19,11 +19,11 @@ class ConsumeChargeUpAction(amount: Int) : AbstractGameAction() {
     override fun update() {
         isDone = false
         val p = AbstractDungeon.player
-        if (!p.hasPower(ChargeUpPower.POWER_ID)) {
+        val c = p.getPower(ChargeUpPower.POWER_ID)
+        if (c == null) {
             isDone = true
             return
         }
-        val c = p.getPower(ChargeUpPower.POWER_ID)
         MarisaContinued.logger.info(
             "ConsumeChargeUpAction :"
                     + " Consume amount : "
@@ -36,9 +36,7 @@ class ConsumeChargeUpAction(amount: Int) : AbstractGameAction() {
             return
         }
         c.stackPower(-amt)
-        if (p.hasPower(OrrerysSunPower.POWER_ID)) {
-            p.getPower(OrrerysSunPower.POWER_ID).onSpecificTrigger()
-        }
+        p.getPower(OrrerysSunPower.POWER_ID)?.onSpecificTrigger()
         c.updateDescription()
         isDone = true
     }

@@ -27,7 +27,7 @@ class WitchOfGreed : AmplifiableCard(ID, "Greed", COST, CardType.POWER, CardRari
 
             if (!tryAmplify()) return
 
-            val po = AbstractDungeon.returnRandomPotion()
+            val po = AbstractDungeon.returnRandomPotion() ?: return
             AbstractDungeon.getCurrRoom().addPotionToRewards(po)
             addToBot(
                 ApplyPowerAction(p, p, WitchOfGreedPotion(p, 1), 1)

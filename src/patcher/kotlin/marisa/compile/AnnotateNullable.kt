@@ -16,6 +16,10 @@ private val nullable = mapOf(
     // No enemy can be hit, such as while the last one changes form.
     "com.megacrit.cardcrawl.monsters.MonsterGroup" to setOf("getRandomMonster"),
     "com.megacrit.cardcrawl.actions.AbstractGameAction" to setOf("target"),
+    // The creature or player does not have it.
+    "com.megacrit.cardcrawl.core.AbstractCreature" to setOf("getPower"),
+    "com.megacrit.cardcrawl.characters.AbstractPlayer" to setOf("getRelic", "getBlight"),
+    "com.megacrit.cardcrawl.dungeons.AbstractDungeon" to setOf("returnRandomPotion"),
 )
 
 /**

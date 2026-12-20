@@ -20,8 +20,9 @@ class AbsoluteMagnitude : MarisaCard(ID, "absMagni", COST, CardType.ATTACK, Card
 
     override fun applyPowers() {
         val p = AbstractDungeon.player
-        if (p.hasPower(ChargeUpPower.POWER_ID)) {
-            baseDamage = p.getPower(ChargeUpPower.POWER_ID).amount * multiplier
+        val chargeUp = p.getPower(ChargeUpPower.POWER_ID)
+        if (chargeUp != null) {
+            baseDamage = chargeUp.amount * multiplier
             isDamageModified = true
         }
         super.applyPowers()

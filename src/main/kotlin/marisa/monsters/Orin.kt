@@ -303,11 +303,8 @@ class Orin : AbstractMonster(
     }
 
     private fun canExecute(): Boolean {
-        return if (!AbstractDungeon.player.hasPower(WraithPower.POWER_ID)) {
-            false
-        } else {
-            AbstractDungeon.player.getPower(WraithPower.POWER_ID).amount > exc
-        }
+        val wraith = AbstractDungeon.player.getPower(WraithPower.POWER_ID) ?: return false
+        return wraith.amount > exc
     }
 
     override fun getMove(num: Int) {
@@ -416,9 +413,9 @@ class Orin : AbstractMonster(
             } else {
                 STAGE_2_HP
             }
-            if (Settings.isEndless && AbstractDungeon.player.hasBlight("ToughEnemies")) {
-                val mod = AbstractDungeon.player.getBlight("ToughEnemies").effectFloat()
-                maxHealth = (maxHealth * mod).toInt()
+            val toughEnemies = AbstractDungeon.player.getBlight("ToughEnemies")
+            if (Settings.isEndless && toughEnemies != null) {
+                maxHealth = (maxHealth * toughEnemies.effectFloat()).toInt()
             }
             if (ModHelper.isModEnabled("MonsterHunter")) {
                 currentHealth = (currentHealth * 1.5f).toInt()

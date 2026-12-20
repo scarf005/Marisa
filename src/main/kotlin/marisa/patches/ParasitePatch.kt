@@ -25,15 +25,9 @@ class ParasitePatch {
             p: AbstractPlayer,
             unused: AbstractMonster?
         ): SpireReturn<*> {
-            if (!p.hasRelic(ShroomBag.ID) && !p.hasRelic(BigShroomBag.ID)) {
-                return SpireReturn.Continue<Any>()
-            }
-
-            val (r, healAmt, draw) = if (p.hasRelic(BigShroomBag.ID)) {
-                Triple(p.getRelic(BigShroomBag.ID), 3, 2)
-            } else {
-                Triple(p.getRelic(ShroomBag.ID), 2, 1)
-            }
+            val (r, healAmt, draw) = p.getRelic(BigShroomBag.ID)?.let { Triple(it, 3, 2) }
+                ?: p.getRelic(ShroomBag.ID)?.let { Triple(it, 2, 1) }
+                ?: return SpireReturn.Continue<Any>()
 
             r.flash()
             instance.exhaust = true

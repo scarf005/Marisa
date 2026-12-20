@@ -4,11 +4,9 @@ import com.megacrit.cardcrawl.cards.AbstractCard
 import util.partitionByType
 
 fun countRelic(id: String): Int {
-    if (!p.hasRelic(id)) {
-        return 0
-    }
+    val relic = p.getRelic(id) ?: return 0
 
-    p.getRelic(id).flash()
+    relic.flash()
     return 1
 }
 

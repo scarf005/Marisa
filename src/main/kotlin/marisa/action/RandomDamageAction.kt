@@ -10,14 +10,17 @@ import marisa.p
 import marisa.runThenDone
 
 
-/** Hits a random enemy [numTimes] times, each for [getDamage] of the enemy hit. */
+/**
+ * Hits a random enemy [numTimes] times, each for [getDamage] of the enemy hit.
+ * Does nothing when there is no enemy to hit, such as while the last one changes form.
+ */
 class RandomDamageAction(
     private val numTimes: Int,
     private val getDamage: (AbstractMonster) -> Int,
 ) : AbstractGameAction() {
 
     private fun doAttack() {
-        val target = AbstractDungeon.getMonsters().getRandomMonster(null, true, AbstractDungeon.cardRandomRng)
+        val target = AbstractDungeon.getMonsters().getRandomMonster(null, true, AbstractDungeon.cardRandomRng) ?: return
         marisa.addToTop(
             DamageAction(
                 target,
